@@ -1,46 +1,109 @@
-# 🔐 SecureAuth API
+# 🔐 Secure Auth API
 
-API de autenticação segura desenvolvida com foco em boas práticas de backend e segurança.
+API de autenticação segura desenvolvida com *FastAPI, focada em **boas práticas de backend, segurança e escalabilidade*.
 
-## 🚀 Funcionalidades
+Este projeto simula um sistema real de autenticação utilizado em aplicações modernas.
 
-- Cadastro de usuários com hash de senha (bcrypt)
-- Login com validação segura
-- Autenticação via JWT
-- Proteção de rotas com token
-- Controle de tentativas de login
-- Bloqueio contra ataque de força bruta
-- Sistema de logs de segurança
+---
 
-## 🧠 Tecnologias
+## 🚀 Visão do Projeto
 
-- Python
+A Secure Auth API foi construída para demonstrar:
+
+- Implementação de autenticação segura
+- Proteção contra ataques comuns (brute force)
+- Uso de tokens JWT para controle de acesso
+- Estrutura backend organizada e escalável
+- Deploy containerizado com Docker
+
+---
+
+## 🧠 Arquitetura
+
+O projeto segue separação por responsabilidade:
+
+app/
+├── main.py          # Inicialização da aplicação
+├── routes/          # Endpoints da API
+├── security/        # Autenticação, hash, JWT e proteção
+├── models/          # Simulação de banco de dados
+logs/
+Dockerfile
+requirements.txt
+README.md
+
+## ⚙️ Tecnologias
+
+- Python 3.11+
 - FastAPI
+- Uvicorn
 - JWT (python-jose)
 - Passlib (bcrypt)
+- Docker
 
-## 🔐 Segurança implementada
+---
 
-- Hash de senha com bcrypt
+## 🔒 Funcionalidades
+
+- Cadastro de usuários com hash de senha
+- Login com validação segura
+- Geração de token JWT
+- Proteção de rotas privadas
+- Middleware de autenticação
+- Rate limit (proteção contra brute force)
+- Bloqueio temporário após tentativas inválidas
+- Sistema de logs de segurança
+
+---
+
+## 🛡️ Segurança Implementada
+
+- Senhas criptografadas com *bcrypt*
 - Token JWT com expiração
-- Proteção contra brute force
-- Logs de tentativas de login
 - Validação de credenciais
+- Limitação de tentativas de login
+- Bloqueio automático de usuários
+- Registro de logs sensíveis
 
-## 📌 Rotas principais
+---
 
-- POST /register
-- POST /login
-- GET /me
+## 📊 Logs de Segurança
 
-## 🧪 Como rodar
+Eventos monitorados:
+
+- Login bem-sucedido
+- Tentativas inválidas
+- Usuários bloqueados
+
+📁 Arquivo:
+
+logs/security.log
+
+---
+
+## 🔑 Fluxo de Autenticação
+
+1. Criar usuário → /register
+2. Fazer login → /login
+3. Receber token JWT
+4. Autorizar no Swagger (botão "Authorize")
+5. Acessar rota protegida → /me
+
+---
+
+## 📡 Rotas da API
+
+| Método | Rota       | Descrição                |
+|--------|------------|--------------------------|
+| POST   | /register  | Cadastro de usuário      |
+| POST   | /login     | Autenticação             |
+| GET    | /me        | Dados do usuário logado  |
+
+---
+
+## 🐳 Executando com Docker
+
+### Build da imagem
 
 ```bash
-git clone ...
-cd secure-auth-api
-
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-uvicorn app.main:app --reload
+docker build -t secure-auth-api .
